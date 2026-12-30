@@ -13,13 +13,6 @@
       "info": "http://wiki.c2.com/?PrematureOptimization",
       "votes": 0,
       "id": "2"
-    },
-    {
-      "content": "Testing new anecdote creation",
-      "author": "Ali Nahshal",
-      "info": "https://ali-nahshal.vercel.app",
-      "votes": 0,
-      "id": "3bZN0lTInbM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
