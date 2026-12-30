@@ -2,9 +2,9 @@ import { useField } from "../hooks"
 import { useNavigate } from "react-router"
 
 const CreateNew = ({ addAnecdote }) => {
-  const content = useField('text')
-  const author = useField('text')
-  const info = useField('text')
+  const {reset: resetContent, ...content} = useField('text')
+  const {reset: resetAuthor, ...author} = useField('text')
+  const {reset: resetInfo, ...info} = useField('text')
   const navigate = useNavigate()
 
   const handleSubmit = (e) => {
@@ -16,6 +16,12 @@ const CreateNew = ({ addAnecdote }) => {
       votes: 0
     })
     navigate("/")
+  }
+
+  const handleReset = () => {
+    resetContent()
+    resetAuthor()
+    resetInfo()
   }
 
   return (
@@ -35,6 +41,7 @@ const CreateNew = ({ addAnecdote }) => {
           <input {...info} />
         </div>
         <button>create</button>
+        <button type="button" onClick={handleReset}>reset</button>
       </form>
     </div>
   )
