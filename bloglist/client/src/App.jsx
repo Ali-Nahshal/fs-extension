@@ -9,6 +9,7 @@ import { Route, Routes } from 'react-router-dom'
 import { useNotificationActions } from './stores/notificationStore'
 import { useBlogActions, useBlogs, useBlogsLoading } from './stores/blogStore'
 import { useUser, useUserActions } from './stores/userStore'
+import Users from './components/Users'
 
 const App = () => {
   const user = useUser()
@@ -145,6 +146,7 @@ const App = () => {
       <ErrorBoundary>
         <Routes>
           <Route path="/" element={homeView()} />
+          <Route path="/users" element={<Users />} />
           <Route
             path="*"
             element={

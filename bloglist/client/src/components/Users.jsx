@@ -1,0 +1,38 @@
+import { useState, useEffect } from 'react'
+import userService from '../services/users'
+
+const Users = () => {
+  const [users, setUsers] = useState([])
+
+  useEffect(() => {
+    userService.getAll().then((data) => {
+      setUsers(data)
+    })
+  }, [])
+
+  return (
+    <div>
+      <h2>Users</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Blogs created</th>
+          </tr>
+        </thead>
+        <tbody>
+          {users.map((user) => (
+            <tr key={user.id}>
+              <td>{user.name}</td>
+              <td>{user.username}</td>
+              <td>{user.blogs?.length || 0}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+export default Users
