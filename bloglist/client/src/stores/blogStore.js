@@ -36,6 +36,14 @@ const useBlogStore = create((set, get) => ({
         blogs: state.blogs.filter((b) => b.id !== id),
       }))
     },
+
+    commentBlog: async (id, comment) => {
+      const updatedBlog = await blogService.addComment(id, comment)
+      set((state) => ({
+        blogs: state.blogs.map((b) => (b.id === id ? updatedBlog : b)),
+      }))
+      return updatedBlog
+    },
   },
 }))
 

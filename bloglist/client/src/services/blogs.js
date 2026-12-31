@@ -34,10 +34,16 @@ const remove = async (id) => {
   return response.data
 }
 
+const addComment = async (id, comment) => {
+  const response = await axios.post(`${baseUrl}/${id}/comments`, { comment })
+  return response.data
+}
+
 export default {
   getAll,
   create,
   update,
   delete: remove,
   setToken,
+  addComment,
 }

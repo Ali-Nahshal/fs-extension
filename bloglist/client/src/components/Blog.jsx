@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 const Blog = ({ blog, deleteBlog, showDelete, updateLikes }) => {
   const [visible, setVisible] = useState(false)
@@ -23,7 +24,9 @@ const Blog = ({ blog, deleteBlog, showDelete, updateLikes }) => {
   return (
     <div style={blogStyle} className="blog">
       <div>
-        <strong>{blog.title}</strong> - {blog.author}{' '}
+        <Link to={`/blogs/${blog.id}`}>
+          <strong>{blog.title}</strong> - {blog.author}
+        </Link>
         <button onClick={() => setVisible(!visible)}>
           {visible ? 'hide' : 'view'}
         </button>

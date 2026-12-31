@@ -11,6 +11,7 @@ import { useBlogActions, useBlogs, useBlogsLoading } from './stores/blogStore'
 import { useUser, useUserActions } from './stores/userStore'
 import Users from './components/Users'
 import User from './components/User'
+import BlogView from './components/BlogView'
 
 const App = () => {
   const user = useUser()
@@ -111,8 +112,6 @@ const App = () => {
 
   const homeView = () => (
     <>
-      <Notification />
-
       {!user && loginForm()}
       {user && (
         <div>
@@ -144,9 +143,11 @@ const App = () => {
   return (
     <div>
       <h1>Blogs App</h1>
+      <Notification />
       <ErrorBoundary>
         <Routes>
           <Route path="/" element={homeView()} />
+          <Route path="/blogs/:id" element={<BlogView />} />
           <Route path="/users" element={<Users />} />
           <Route path="/users/:id" element={<User />} />
           <Route

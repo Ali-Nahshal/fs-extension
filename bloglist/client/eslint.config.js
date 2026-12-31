@@ -31,7 +31,7 @@ export default [
         'warn',
         { allowConstantExport: true },
       ],
-      indent: ['error', 2],
+      indent: 'off',
       'linebreak-style': 0,
       quotes: ['error', 'single'],
       semi: ['error', 'never'],
