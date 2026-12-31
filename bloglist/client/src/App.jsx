@@ -8,12 +8,14 @@ import LoginForm from './components/LoginForm'
 import Toggleable from './components/Toggleable'
 import ErrorBoundary from './components/ErrorBoundary'
 import { Route, Routes } from 'react-router-dom'
+import { useNotificationActions } from './stores/notificationStore'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
   const [isLoading, setIsLoading] = useState(true)
-  const [messages, setMessages] = useState({ success: null, error: null })
   const [user, setUser] = useState(null)
+
+  const { notify } = useNotificationActions()
 
   const blogFormRef = useRef()
 
@@ -35,12 +37,10 @@ const App = () => {
 
   const addBlog = (blogObject) => {
     if (!blogObject.title || !blogObject.author || !blogObject.url) {
-      setMessages({
-        success: null,
-        error: 'Please fill in all fields before adding a blog',
+      notify({
+        message: 'Please fill in all fields before adding a blog',
+        type: 'error',
       })
-      setTimeout(() => setMessages({ success: null, error: null }), 5000)
-
       return
     }
 
@@ -49,18 +49,15 @@ const App = () => {
     blogService
       .create(blogObject)
       .then((returnedBlog) => {
-        setMessages({
-          success: `${returnedBlog.title} added successfully.`,
-          error: null,
+        notify({
+          message: `${returnedBlog.title} added successfully.`,
+          type: 'success',
         })
-        setTimeout(() => setMessages({ success: null, error: null }), 5000)
-
         setBlogs(blogs.concat(returnedBlog))
       })
       .catch((error) => {
         const errorMsg = error.response?.data?.error || 'Failed to add blog'
-        setMessages({ success: null, error: errorMsg })
-        setTimeout(() => setMessages({ success: null, error: null }), 5000)
+        notify({ message: errorMsg, type: 'error' })
       })
   }
 
@@ -69,8 +66,7 @@ const App = () => {
       const returnedBlog = await blogService.update(id, blogObject)
       setBlogs(blogs.map((b) => (b.id === id ? returnedBlog : b)))
     } catch {
-      setMessages({ success: null, error: 'Failed to update the blog' })
-      setTimeout(() => setMessages({ success: null, error: null }), 5000)
+      notify({ message: 'Failed to update the blog', type: 'error' })
     }
   }
 
@@ -81,21 +77,19 @@ const App = () => {
     blogService
       .delete(id)
       .then(() => {
-        setMessages({
-          success: `'${blog.title}' deleted successfully.`,
-          error: null,
+        notify({
+          message: `'${blog.title}' deleted successfully.`,
+          type: 'success',
         })
         setBlogs(blogs.filter((b) => b.id !== id))
       })
       .catch(() => {
-        setMessages({
-          success: null,
-          error: `'${blog.title}' was already deleted!`,
+        notify({
+          message: `'${blog.title}' was already deleted!`,
+          type: 'error',
         })
         setBlogs(blogs.filter((b) => b.id !== id))
       })
-
-    setTimeout(() => setMessages({ success: null, error: null }), 5000)
   }
 
   const handleLogin = async (loginObject) => {
@@ -108,10 +102,7 @@ const App = () => {
 
       setUser(user)
     } catch {
-      setMessages({ success: null, error: 'wrong username or password' })
-      setTimeout(() => {
-        setMessages({ success: null, error: null })
-      }, 5000)
+      notify({ message: 'wrong username or password', type: 'error' })
     }
   }
 
@@ -140,7 +131,7 @@ const App = () => {
 
   const homeView = () => (
     <>
-      <Notification success={messages.success} error={messages.error} />
+      <Notification />
 
       {!user && loginForm()}
       {user && (
