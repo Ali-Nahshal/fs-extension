@@ -41,12 +41,14 @@ const BlogView = () => {
         {blog.likes} likes{' '}
         <button onClick={() => likeBlog(blog.id)}>like</button>
       </div>
-      <div>added by {blog.user?.name}</div>
+      <div>added by {blog.user.name}</div>
 
       <h3>comments</h3>
       <form className="comment-form" onSubmit={handleCommentBlog}>
         <input
           type="text"
+          aria-label="comment"
+          placeholder="Write a comment..."
           value={comment}
           onChange={(e) => setComment(e.target.value)}
         />
