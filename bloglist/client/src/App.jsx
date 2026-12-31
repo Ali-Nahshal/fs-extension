@@ -10,6 +10,7 @@ import { useNotificationActions } from './stores/notificationStore'
 import { useBlogActions, useBlogs, useBlogsLoading } from './stores/blogStore'
 import { useUser, useUserActions } from './stores/userStore'
 import Users from './components/Users'
+import User from './components/User'
 
 const App = () => {
   const user = useUser()
@@ -147,6 +148,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={homeView()} />
           <Route path="/users" element={<Users />} />
+          <Route path="/users/:id" element={<User />} />
           <Route
             path="*"
             element={
