@@ -6,6 +6,7 @@ import loginService from './services/login'
 import BlogsForm from './components/BlogsForm'
 import LoginForm from './components/LoginForm'
 import Toggleable from './components/Toggleable'
+import ErrorBoundary from './components/ErrorBoundary'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -16,7 +17,7 @@ const App = () => {
   const blogFormRef = useRef()
 
   useEffect(() => {
-    blogService.getAll().then(initialBlogs => {
+    blogService.getAll().then((initialBlogs) => {
       setBlogs(initialBlogs)
       setIsLoading(false)
     })
@@ -35,7 +36,7 @@ const App = () => {
     if (!blogObject.title || !blogObject.author || !blogObject.url) {
       setMessages({
         success: null,
-        error: 'Please fill in all fields before adding a blog'
+        error: 'Please fill in all fields before adding a blog',
       })
       setTimeout(() => setMessages({ success: null, error: null }), 5000)
 
@@ -46,13 +47,16 @@ const App = () => {
 
     blogService
       .create(blogObject)
-      .then(returnedBlog => {
-        setMessages({ success: `${returnedBlog.title} added successfully.`, error: null })
+      .then((returnedBlog) => {
+        setMessages({
+          success: `${returnedBlog.title} added successfully.`,
+          error: null,
+        })
         setTimeout(() => setMessages({ success: null, error: null }), 5000)
 
         setBlogs(blogs.concat(returnedBlog))
       })
-      .catch(error => {
+      .catch((error) => {
         const errorMsg = error.response?.data?.error || 'Failed to add blog'
         setMessages({ success: null, error: errorMsg })
         setTimeout(() => setMessages({ success: null, error: null }), 5000)
@@ -62,7 +66,7 @@ const App = () => {
   const updateLikes = async (id, blogObject) => {
     try {
       const returnedBlog = await blogService.update(id, blogObject)
-      setBlogs(blogs.map(b => b.id === id ? returnedBlog : b))
+      setBlogs(blogs.map((b) => (b.id === id ? returnedBlog : b)))
     } catch {
       setMessages({ success: null, error: 'Failed to update the blog' })
       setTimeout(() => setMessages({ success: null, error: null }), 5000)
@@ -70,18 +74,24 @@ const App = () => {
   }
 
   const deleteBlog = (id) => {
-    const blog = blogs.find(b => b.id === id)
+    const blog = blogs.find((b) => b.id === id)
     if (!window.confirm(`Sure to delete the Blog '${blog.title}'?`)) return
 
     blogService
       .delete(id)
       .then(() => {
-        setMessages({ success: `'${blog.title}' deleted successfully.`, error: null })
-        setBlogs(blogs.filter(b => b.id !== id))
+        setMessages({
+          success: `'${blog.title}' deleted successfully.`,
+          error: null,
+        })
+        setBlogs(blogs.filter((b) => b.id !== id))
       })
       .catch(() => {
-        setMessages({ success: null, error: `'${blog.title}' was already deleted!` })
-        setBlogs(blogs.filter(b => b.id !== id))
+        setMessages({
+          success: null,
+          error: `'${blog.title}' was already deleted!`,
+        })
+        setBlogs(blogs.filter((b) => b.id !== id))
       })
 
     setTimeout(() => setMessages({ success: null, error: null }), 5000)
@@ -91,16 +101,16 @@ const App = () => {
     try {
       const user = await loginService.login(loginObject)
 
-      window.localStorage.setItem(
-        'loggedBlogAppUser', JSON.stringify(user)
-      )
+      window.localStorage.setItem('loggedBlogAppUser', JSON.stringify(user))
 
       blogService.setToken(user.token)
 
       setUser(user)
     } catch {
       setMessages({ success: null, error: 'wrong username or password' })
-      setTimeout(() => { setMessages({ success: null, error: null }) }, 5000)
+      setTimeout(() => {
+        setMessages({ success: null, error: null })
+      }, 5000)
     }
   }
 
@@ -114,13 +124,13 @@ const App = () => {
   const blogsToShow = [...blogs].sort((a, b) => b.likes - a.likes)
 
   const loginForm = () => (
-    <Toggleable buttonLabel='login'>
+    <Toggleable buttonLabel="login">
       <LoginForm loginUser={handleLogin} />
     </Toggleable>
   )
 
   const blogsForm = () => (
-    <Toggleable buttonLabel='create new blog' ref={blogFormRef}>
+    <Toggleable buttonLabel="create new blog" ref={blogFormRef}>
       <BlogsForm createBlog={addBlog} />
     </Toggleable>
   )
@@ -130,29 +140,35 @@ const App = () => {
   return (
     <div>
       <h1>Blogs App</h1>
-      <Notification success={messages.success} error={messages.error} />
+      <ErrorBoundary>
+        <Notification success={messages.success} error={messages.error} />
 
-      {!user && (loginForm())}
-      {user && (
-        <div>
-          <p className='logedin'>{user.name} logged in {' '}
-            <button className='logout' onClick={handleLogout}>logout</button>
-          </p>
-          {blogsForm()}
-        </div>
-      )}
-      <br />
-      <div className="blog-list">
-        {user && blogsToShow.map(blog =>
-          <Blog
-            key={blog.id}
-            blog={blog}
-            updateLikes={updateLikes}
-            deleteBlog={deleteBlog}
-            showDelete={user && blog.user?.username === user.username}
-          />
+        {!user && loginForm()}
+        {user && (
+          <div>
+            <p className="logedin">
+              {user.name} logged in{' '}
+              <button className="logout" onClick={handleLogout}>
+                logout
+              </button>
+            </p>
+            {blogsForm()}
+          </div>
         )}
-      </div>
+        <br />
+        <div className="blog-list">
+          {user &&
+            blogsToShow.map((blog) => (
+              <Blog
+                key={blog.id}
+                blog={blog}
+                updateLikes={updateLikes}
+                deleteBlog={deleteBlog}
+                showDelete={user && blog.user?.username === user.username}
+              />
+            ))}
+        </div>
+      </ErrorBoundary>
     </div>
   )
 }
