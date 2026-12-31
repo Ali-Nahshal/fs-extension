@@ -5,7 +5,7 @@ import BlogsForm from './components/BlogsForm'
 import LoginForm from './components/LoginForm'
 import Toggleable from './components/Toggleable'
 import ErrorBoundary from './components/ErrorBoundary'
-import { Route, Routes } from 'react-router-dom'
+import { Link, Route, Routes } from 'react-router-dom'
 import { useNotificationActions } from './stores/notificationStore'
 import { useBlogActions, useBlogs, useBlogsLoading } from './stores/blogStore'
 import { useUser, useUserActions } from './stores/userStore'
@@ -141,7 +141,25 @@ const App = () => {
   )
 
   return (
-    <div>
+    <div className="container">
+      <nav className="navbar">
+        <div className="nav-links">
+          <Link to="/" className="nav-link">
+            blogs
+          </Link>
+          <Link to="/users" className="nav-link">
+            users
+          </Link>
+        </div>
+        {user && (
+          <div className="nav-user">
+            <span>{user.name} logged in</span>
+            <button className="logout" onClick={handleLogout}>
+              logout
+            </button>
+          </div>
+        )}
+      </nav>
       <h1>Blogs App</h1>
       <Notification />
       <ErrorBoundary>

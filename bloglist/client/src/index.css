@@ -1,3 +1,94 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f1f5f9;
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+th {
+  background-color: #f8fafc;
+}
+
+.blog-detail,
+.user-detail {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 16px;
+  background-color: #ffffff;
+}
+
+.comment-form {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.comment-form input {
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  flex: 1;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  background-color: #f8fafc;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #e2e8f0;
+}
+
 h1 {
   color: #2196f3;
   font-style: italic;
@@ -195,4 +286,30 @@ h2 {
 
 .delete-btn:hover {
   background-color: #cc0000;
+}
+
+.user-blogs-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+}
+
+.user-blogs-list li {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.user-blogs-list li:last-child {
+  border-bottom: none;
+}
+
+.user-blogs-list a {
+  text-decoration: none;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.user-blogs-list a:hover {
+  color: #2563eb;
+  text-decoration: underline;
 }

@@ -44,7 +44,7 @@ const BlogView = () => {
       <div>added by {blog.user?.name}</div>
 
       <h3>comments</h3>
-      <form onSubmit={handleCommentBlog}>
+      <form className="comment-form" onSubmit={handleCommentBlog}>
         <input
           type="text"
           value={comment}
