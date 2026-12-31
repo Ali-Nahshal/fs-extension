@@ -1,27 +1,27 @@
 import { create } from 'zustand'
 import blogService from '../services/blogs'
 import loginService from '../services/login'
+import persistentUser from '../services/persistentUser'
 
 const useUserStore = create((set) => ({
   user: null,
   actions: {
     initializeUser: () => {
-      const loggedUserJSON = window.localStorage.getItem('loggedBlogAppUser')
-      if (loggedUserJSON) {
-        const user = JSON.parse(loggedUserJSON)
+      const user = persistentUser.getUser()
+      if (user) {
         blogService.setToken(user.token)
         set({ user })
       }
     },
     login: async (credentials) => {
       const user = await loginService.login(credentials)
-      window.localStorage.setItem('loggedBlogAppUser', JSON.stringify(user))
+      persistentUser.saveUser(user)
       blogService.setToken(user.token)
       set({ user })
       return user
     },
     logout: () => {
-      window.localStorage.removeItem('loggedBlogAppUser')
+      persistentUser.removeUser()
       blogService.setToken(null)
       set({ user: null })
     },
