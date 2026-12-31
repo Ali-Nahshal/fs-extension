@@ -9,22 +9,21 @@ import Toggleable from './components/Toggleable'
 import ErrorBoundary from './components/ErrorBoundary'
 import { Route, Routes } from 'react-router-dom'
 import { useNotificationActions } from './stores/notificationStore'
+import { useBlogActions, useBlogs, useBlogsLoading } from './stores/blogStore'
 
 const App = () => {
-  const [blogs, setBlogs] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
   const [user, setUser] = useState(null)
 
+  const blogs = useBlogs()
+  const isLoading = useBlogsLoading()
+  const { initializeBlogs, createBlog, setBlogs } = useBlogActions()
   const { notify } = useNotificationActions()
 
   const blogFormRef = useRef()
 
   useEffect(() => {
-    blogService.getAll().then((initialBlogs) => {
-      setBlogs(initialBlogs)
-      setIsLoading(false)
-    })
-  }, [])
+    initializeBlogs()
+  }, [initializeBlogs])
 
   useEffect(() => {
     const loggedUserJSON = window.localStorage.getItem('loggedBlogAppUser')
@@ -35,7 +34,7 @@ const App = () => {
     }
   }, [])
 
-  const addBlog = (blogObject) => {
+  const addBlog = async (blogObject) => {
     if (!blogObject.title || !blogObject.author || !blogObject.url) {
       notify({
         message: 'Please fill in all fields before adding a blog',
@@ -46,19 +45,16 @@ const App = () => {
 
     blogFormRef.current.toggleVisibility()
 
-    blogService
-      .create(blogObject)
-      .then((returnedBlog) => {
-        notify({
-          message: `${returnedBlog.title} added successfully.`,
-          type: 'success',
-        })
-        setBlogs(blogs.concat(returnedBlog))
+    try {
+      const returnedBlog = await createBlog(blogObject)
+      notify({
+        message: `${returnedBlog.title} added successfully.`,
+        type: 'success',
       })
-      .catch((error) => {
-        const errorMsg = error.response?.data?.error || 'Failed to add blog'
-        notify({ message: errorMsg, type: 'error' })
-      })
+    } catch (error) {
+      const errorMsg = error.response?.data?.error || 'Failed to add blog'
+      notify({ message: errorMsg, type: 'error' })
+    }
   }
 
   const updateLikes = async (id, blogObject) => {
