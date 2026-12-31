@@ -9,7 +9,8 @@
     "test": "cross-env NODE_ENV=test node --test --test-concurrency=1",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "start:test": "cross-env NODE_ENV=test node --watch index.js"
+    "start:test": "cross-env NODE_ENV=test node --watch index.js",
+    "format": "prettier --write ."
   },
   "author": "engnhshl",
   "license": "ISC",
@@ -26,6 +27,7 @@
     "cross-env": "^10.1.0",
     "eslint": "^9.39.2",
     "globals": "^17.0.0",
+    "prettier": "^3.10.3",
     "supertest": "^7.2.2"
   }
 }

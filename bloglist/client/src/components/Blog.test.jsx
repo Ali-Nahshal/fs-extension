@@ -9,14 +9,16 @@ test('renders title and author, but not url and likes by default', () => {
     url: 'http://www.testurl.com',
     likes: 5,
     user: {
-      name: 'Test User'
-    }
+      name: 'Test User',
+    },
   }
 
   const { container } = render(<Blog blog={blog} />)
 
   const div = container.querySelector('.blog')
-  expect(div).toHaveTextContent('Component testing is done with react-testing-library')
+  expect(div).toHaveTextContent(
+    'Component testing is done with react-testing-library',
+  )
   expect(div).toHaveTextContent('engnhshl')
 
   const url = screen.queryByText('http://www.testurl.com')
@@ -31,7 +33,7 @@ test('showing details when the button is clicked', async () => {
     author: 'Matti Luukkainen',
     url: 'http://www.testurl.com',
     likes: 5,
-    user: { name: 'Test User' }
+    user: { name: 'Test User' },
   }
 
   render(<Blog blog={blog} />)
@@ -54,14 +56,12 @@ test('clicking the like button twice calls event handler twice', async () => {
     author: 'Full Stack Open',
     url: 'https://test.com',
     likes: 0,
-    user: { name: 'Test User' }
+    user: { name: 'Test User' },
   }
 
   const mockHandler = vi.fn()
 
-  render(
-    <Blog blog={blog} updateLikes={mockHandler} />
-  )
+  render(<Blog blog={blog} updateLikes={mockHandler} />)
 
   const user = userEvent.setup()
 

@@ -8,29 +8,29 @@ const Blog = ({ blog, deleteBlog, showDelete, updateLikes }) => {
     paddingLeft: 2,
     border: 'solid',
     borderWidth: 1,
-    marginBottom: 5
+    marginBottom: 5,
   }
 
   const handleLikeClick = () => {
     const updatedBlog = {
       ...blog,
       likes: blog.likes + 1,
-      user: blog.user.id || blog.user
+      user: blog.user.id || blog.user,
     }
     updateLikes(blog.id, updatedBlog)
   }
 
   return (
-    <div style={blogStyle} className='blog'>
+    <div style={blogStyle} className="blog">
       <div>
-        <strong>{blog.title}</strong> - {blog.author} {' '}
+        <strong>{blog.title}</strong> - {blog.author}{' '}
         <button onClick={() => setVisible(!visible)}>
           {visible ? 'hide' : 'view'}
         </button>
       </div>
 
       {visible && (
-        <div className='togglableContent'>
+        <div className="togglableContent">
           <p>{blog.url}</p>
           <p>
             likes {blog.likes} <button onClick={handleLikeClick}>like</button>

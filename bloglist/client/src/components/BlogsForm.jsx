@@ -4,14 +4,14 @@ const BlogsForm = ({ createBlog }) => {
   const [data, setData] = useState({
     title: '',
     author: '',
-    url: ''
+    url: '',
   })
 
   const handleFieldChange = (e) => {
     const { name, value } = e.target
     setData({
       ...data,
-      [name]: value
+      [name]: value,
     })
   }
 
@@ -28,37 +28,37 @@ const BlogsForm = ({ createBlog }) => {
       <form onSubmit={addBlog} className="blog-form">
         <div className="form-row">
           <div className="input-group">
-            <label htmlFor='title'>Title</label>
+            <label htmlFor="title">Title</label>
             <input
               name="title"
               type="text"
               value={data.title}
-              placeholder='write blog title here'
+              placeholder="write blog title here"
               onChange={handleFieldChange}
             />
           </div>
           <div className="input-group">
-            <label htmlFor='author'>Author</label>
+            <label htmlFor="author">Author</label>
             <input
               name="author"
               type="text"
               value={data.author}
-              placeholder='write author name here'
+              placeholder="write author name here"
               onChange={handleFieldChange}
             />
           </div>
           <div className="input-group">
-            <label htmlFor='url'>URL</label>
+            <label htmlFor="url">URL</label>
             <input
               name="url"
               type="text"
               value={data.url}
-              placeholder='write blog url here'
+              placeholder="write blog url here"
               onChange={handleFieldChange}
             />
           </div>
           <div className="input-group small">
-            <label htmlFor='likes'>Likes</label>
+            <label htmlFor="likes">Likes</label>
             <input
               name="likes"
               type="number"
@@ -66,7 +66,9 @@ const BlogsForm = ({ createBlog }) => {
               onChange={handleFieldChange}
             />
           </div>
-          <button className="save-btn" type="submit">save</button>
+          <button className="save-btn" type="submit">
+            save
+          </button>
         </div>
       </form>
     </div>

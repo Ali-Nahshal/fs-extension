@@ -1,4 +1,3 @@
-
 const Notification = ({ success, error }) => {
   if (success) {
     return <div className="msg success">{success}</div>

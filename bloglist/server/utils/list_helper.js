@@ -52,7 +52,7 @@ const mostLikes = (blogs) => {
     .groupBy('author')
     .map((authorBlogs, authorName) => ({
       author: authorName,
-      likes: _.sumBy(authorBlogs, 'likes')
+      likes: _.sumBy(authorBlogs, 'likes'),
     }))
     .maxBy('likes')
     .value()

@@ -36,7 +36,9 @@ const LoginForm = ({ loginUser }) => {
               placeholder="Enter your password"
             />
           </div>
-          <button className="login-btn" type="submit">Login</button>
+          <button className="login-btn" type="submit">
+            Login
+          </button>
         </form>
       </div>
     </div>

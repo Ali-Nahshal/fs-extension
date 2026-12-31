@@ -17,14 +17,14 @@ A professional, production-ready RESTful API built with **Node.js** and **Expres
 
 ## Tech Stack
 
-| Layer | Technology |
-| :--- | :--- |
-| **Runtime** | Node.js (v22.x) |
-| **Framework** | Express.js |
-| **Database** | MongoDB Atlas (NoSQL) |
-| **ODM** | Mongoose |
-| **Testing** | Node `--test` & Supertest |
-| **Environment** | cross-env / dotenv |
+| Layer           | Technology                |
+| :-------------- | :------------------------ |
+| **Runtime**     | Node.js (v22.x)           |
+| **Framework**   | Express.js                |
+| **Database**    | MongoDB Atlas (NoSQL)     |
+| **ODM**         | Mongoose                  |
+| **Testing**     | Node `--test` & Supertest |
+| **Environment** | cross-env / dotenv        |
 
 ---
 
@@ -43,14 +43,17 @@ bloglist-backend/
 ---
 
 ## Key Concepts Learned:
+
 - **API Testing:** Writing and running automated tests for the backend API using `supertest`.
 - **User Authentication:** Implementing user registration and login with password hashing (`bcrypt`) and token-based authentication (`jsonwebtoken`).
 - **Codebase Structure:** Organizing the backend code into a more maintainable structure with controllers, models, and utility modules.
 
 ## Functionality:
+
 This backend provides a RESTful API for a blog list application. It includes user registration and login, and allows authenticated users to create, read, update, and delete blog posts. The API is designed to be used with a corresponding frontend application.
 
 ## Technical Highlight:
+
 The backend features a token-based authentication system using JSON Web Tokens (JWT). A custom middleware, `tokenExtractor`, is implemented to extract the token from the `Authorization` header of incoming requests. This token is then used to verify the user's identity and authorize access to protected routes, ensuring that only authenticated users can modify the blog data.
 
 ---
@@ -59,8 +62,8 @@ The backend features a token-based authentication system using JSON Web Tokens (
 
 ### Prerequisites
 
-* **Node.js** installed
-* A **MongoDB Atlas** account
+- **Node.js** installed
+- A **MongoDB Atlas** account
 
 ### Installation
 
@@ -119,15 +122,15 @@ npm run test:watch
 
 ### Blogs
 
-* **GET** `/api/blogs` – Retrieve all blogs (includes user info)
-* **POST** `/api/blogs` – Create a new blog (requires `userId`)
-* **PUT** `/api/blogs/:id` – Update blog likes
-* **DELETE** `/api/blogs/:id` – Remove a blog
+- **GET** `/api/blogs` – Retrieve all blogs (includes user info)
+- **POST** `/api/blogs` – Create a new blog (requires `userId`)
+- **PUT** `/api/blogs/:id` – Update blog likes
+- **DELETE** `/api/blogs/:id` – Remove a blog
 
 ### Users
 
-* **GET** `/api/users` – List all users and their associated blogs
-* **POST** `/api/users` – Register a new user with a hashed password
+- **GET** `/api/users` – List all users and their associated blogs
+- **POST** `/api/users` – Register a new user with a hashed password
 
 ---
 

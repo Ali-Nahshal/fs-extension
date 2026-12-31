@@ -10,7 +10,8 @@ const User = require('../models/user')
 const mongoose = require('mongoose')
 
 describe('when there is initially some blogs in the db', () => {
-  let token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImVuZ25oc2hsIiwiaWQiOiI2OTY3ZjUyZWMwZThkYzFhNTkyMWNhZWMiLCJpYXQiOjE3Njg0MjE2Nzd9.xWVyGPR8wZ4omC4-UhxuZBZdvHW7XyURFYd0UskNvBw'
+  let token =
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImVuZ25oc2hsIiwiaWQiOiI2OTY3ZjUyZWMwZThkYzFhNTkyMWNhZWMiLCJpYXQiOjE3Njg0MjE2Nzd9.xWVyGPR8wZ4omC4-UhxuZBZdvHW7XyURFYd0UskNvBw'
 
   beforeEach(async () => {
     await User.deleteMany({})
@@ -18,18 +19,24 @@ describe('when there is initially some blogs in the db', () => {
     const user = new User({ username: 'root', name: 'root', passwordHash })
     await user.save()
 
-    const result = await api.post('/api/login').send({ username: 'root', password: 'password' })
+    const result = await api
+      .post('/api/login')
+      .send({ username: 'root', password: 'password' })
     token = result.body.token
 
     await Blog.deleteMany({})
     // Add the user ID to the initial blogs
-    const blogsWithUser = helper.initialBlogs.map(blog => ({ ...blog, user: user._id }))
+    const blogsWithUser = helper.initialBlogs.map((blog) => ({
+      ...blog,
+      user: user._id,
+    }))
     await Blog.insertMany(blogsWithUser)
   })
 
   describe('viweing blogs', () => {
     test('all blogs return as json', async () => {
-      const res = await api.get('/api/blogs')
+      const res = await api
+        .get('/api/blogs')
         .expect(200)
         .expect('Content-Type', /application\/json/)
       assert.strictEqual(res.body.length, helper.initialBlogs.length)
@@ -38,7 +45,7 @@ describe('when there is initially some blogs in the db', () => {
     test('blogs have a unique identifier named id', async () => {
       const res = await api.get('/api/blogs')
 
-      res.body.forEach(blog => {
+      res.body.forEach((blog) => {
         assert.ok(blog.id)
         assert.strictEqual(blog._id, undefined)
       })
@@ -58,7 +65,7 @@ describe('when there is initially some blogs in the db', () => {
         title: 'React tests',
         author: 'EngNhshl',
         url: 'http://localhost.com',
-        likes: 10
+        likes: 10,
       }
 
       await api
@@ -72,7 +79,7 @@ describe('when there is initially some blogs in the db', () => {
 
       assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length + 1)
 
-      const titles = blogsAtEnd.map(b => b.title)
+      const titles = blogsAtEnd.map((b) => b.title)
       assert(titles.includes('React tests'))
     })
 
@@ -89,7 +96,7 @@ describe('when there is initially some blogs in the db', () => {
     test('blog without title is not added', async () => {
       const newBlog = {
         author: 'EngNhshl',
-        url: 'http://test.com'
+        url: 'http://test.com',
       }
 
       await api
@@ -102,7 +109,7 @@ describe('when there is initially some blogs in the db', () => {
     test('blog without url is not added', async () => {
       const newBlog = {
         title: 'Missing URL blog',
-        author: 'EngNhshl'
+        author: 'EngNhshl',
       }
 
       await api
@@ -116,18 +123,18 @@ describe('when there is initially some blogs in the db', () => {
     })
 
     test('fails with 401 Unauthorized if token is missing', async () => {
-      const newBlog = { title: 'No Token', author: 'Me', url: 'http://test.com' }
+      const newBlog = {
+        title: 'No Token',
+        author: 'Me',
+        url: 'http://test.com',
+      }
 
-      await api
-        .post('/api/blogs')
-        .send(newBlog)
-        .expect(401)
+      await api.post('/api/blogs').send(newBlog).expect(401)
 
       const blogsAtEnd = await helper.blogsInDb()
       assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length)
     })
   })
-
 
   describe('deletion of a blog', () => {
     test('succeeds with status code 204 if id is valid', async () => {
@@ -140,7 +147,7 @@ describe('when there is initially some blogs in the db', () => {
         .expect(204)
 
       const blogsAtEnd = await helper.blogsInDb()
-      const ids = blogsAtEnd.map(r => r.id)
+      const ids = blogsAtEnd.map((r) => r.id)
       assert(!ids.includes(blogToDelete.id))
       assert.strictEqual(blogsAtEnd.length, blogsAtStart.length - 1)
     })
@@ -162,7 +169,9 @@ describe('when there is initially some blogs in the db', () => {
       const secondUser = new User({ username: 'thief', passwordHash: '...' })
       await secondUser.save()
 
-      const loginRes = await api.post('/api/login').send({ username: 'thief', password: 'password' })
+      const loginRes = await api
+        .post('/api/login')
+        .send({ username: 'thief', password: 'password' })
       const wrongToken = loginRes.body.token
 
       const blogsAtStart = await helper.blogsInDb()
@@ -193,7 +202,6 @@ describe('when there is initially some blogs in the db', () => {
       assert.strictEqual(res.body.likes, blogToUpdate.likes + 1)
     })
   })
-
 })
 
 after(async () => {

@@ -18,16 +18,58 @@ describe('total likes', () => {
       author: 'Edsger W. Dijkstra',
       url: 'https://homepages.cwi.nl/~storm/teaching/reader/Dijkstra68.pdf',
       likes: 5,
-      __v: 0
-    }
+      __v: 0,
+    },
   ]
   const blogs = [
-    { _id: '1', title: 'React patterns', author: 'Michael Chan', url: 'https://reactpatterns.com/', likes: 7, __v: 0 },
-    { _id: '2', title: 'Go To Statement Considered Harmful', author: 'Edsger W. Dijkstra', url: 'http://www.u.arizona.edu/~rubinson/copyright_violations/Go_To_Considered_Harmful.html', likes: 5, __v: 0 },
-    { _id: '3', title: 'Canonical string reduction', author: 'Edsger W. Dijkstra', url: 'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html', likes: 12, __v: 0 },
-    { _id: '4', title: 'First class tests', author: 'Robert C. Martin', url: 'http://blog.cleancoder.com/uncle-bob/2017/05/05/TestDefinitions.htmll', likes: 10, __v: 0 },
-    { _id: '5', title: 'TDD harms architecture', author: 'Robert C. Martin', url: 'http://blog.cleancoder.com/uncle-bob/2017/03/03/TDD-Harms-Architecture.html', likes: 0, __v: 0 },
-    { _id: '6', title: 'Type wars', author: 'Robert C. Martin', url: 'http://blog.cleancoder.com/uncle-bob/2016/05/01/TypeWars.html', likes: 2, __v: 0 }
+    {
+      _id: '1',
+      title: 'React patterns',
+      author: 'Michael Chan',
+      url: 'https://reactpatterns.com/',
+      likes: 7,
+      __v: 0,
+    },
+    {
+      _id: '2',
+      title: 'Go To Statement Considered Harmful',
+      author: 'Edsger W. Dijkstra',
+      url: 'http://www.u.arizona.edu/~rubinson/copyright_violations/Go_To_Considered_Harmful.html',
+      likes: 5,
+      __v: 0,
+    },
+    {
+      _id: '3',
+      title: 'Canonical string reduction',
+      author: 'Edsger W. Dijkstra',
+      url: 'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html',
+      likes: 12,
+      __v: 0,
+    },
+    {
+      _id: '4',
+      title: 'First class tests',
+      author: 'Robert C. Martin',
+      url: 'http://blog.cleancoder.com/uncle-bob/2017/05/05/TestDefinitions.htmll',
+      likes: 10,
+      __v: 0,
+    },
+    {
+      _id: '5',
+      title: 'TDD harms architecture',
+      author: 'Robert C. Martin',
+      url: 'http://blog.cleancoder.com/uncle-bob/2017/03/03/TDD-Harms-Architecture.html',
+      likes: 0,
+      __v: 0,
+    },
+    {
+      _id: '6',
+      title: 'Type wars',
+      author: 'Robert C. Martin',
+      url: 'http://blog.cleancoder.com/uncle-bob/2016/05/01/TypeWars.html',
+      likes: 2,
+      __v: 0,
+    },
   ]
 
   test('of empty list is zero', () => {
@@ -48,12 +90,54 @@ describe('total likes', () => {
 
 describe('favorite blogs', () => {
   const blogs = [
-    { _id: '1', title: 'React patterns', author: 'Michael Chan', url: 'https://reactpatterns.com/', likes: 7, __v: 0 },
-    { _id: '2', title: 'Go To Statement Considered Harmful', author: 'Edsger W. Dijkstra', url: 'http://www.u.arizona.edu/~rubinson/copyright_violations/Go_To_Considered_Harmful.html', likes: 5, __v: 0 },
-    { _id: '3', title: 'Canonical string reduction', author: 'Edsger W. Dijkstra', url: 'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html', likes: 12, __v: 0 },
-    { _id: '4', title: 'First class tests', author: 'Robert C. Martin', url: 'http://blog.cleancoder.com/uncle-bob/2017/05/05/TestDefinitions.htmll', likes: 10, __v: 0 },
-    { _id: '5', title: 'TDD harms architecture', author: 'Robert C. Martin', url: 'http://blog.cleancoder.com/uncle-bob/2017/03/03/TDD-Harms-Architecture.html', likes: 0, __v: 0 },
-    { _id: '6', title: 'Type wars', author: 'Robert C. Martin', url: 'http://blog.cleancoder.com/uncle-bob/2016/05/01/TypeWars.html', likes: 12, __v: 0 }
+    {
+      _id: '1',
+      title: 'React patterns',
+      author: 'Michael Chan',
+      url: 'https://reactpatterns.com/',
+      likes: 7,
+      __v: 0,
+    },
+    {
+      _id: '2',
+      title: 'Go To Statement Considered Harmful',
+      author: 'Edsger W. Dijkstra',
+      url: 'http://www.u.arizona.edu/~rubinson/copyright_violations/Go_To_Considered_Harmful.html',
+      likes: 5,
+      __v: 0,
+    },
+    {
+      _id: '3',
+      title: 'Canonical string reduction',
+      author: 'Edsger W. Dijkstra',
+      url: 'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html',
+      likes: 12,
+      __v: 0,
+    },
+    {
+      _id: '4',
+      title: 'First class tests',
+      author: 'Robert C. Martin',
+      url: 'http://blog.cleancoder.com/uncle-bob/2017/05/05/TestDefinitions.htmll',
+      likes: 10,
+      __v: 0,
+    },
+    {
+      _id: '5',
+      title: 'TDD harms architecture',
+      author: 'Robert C. Martin',
+      url: 'http://blog.cleancoder.com/uncle-bob/2017/03/03/TDD-Harms-Architecture.html',
+      likes: 0,
+      __v: 0,
+    },
+    {
+      _id: '6',
+      title: 'Type wars',
+      author: 'Robert C. Martin',
+      url: 'http://blog.cleancoder.com/uncle-bob/2016/05/01/TypeWars.html',
+      likes: 12,
+      __v: 0,
+    },
   ]
 
   test('of bigger list return the blog with the most likes', () => {
@@ -71,18 +155,38 @@ describe('favorite blogs', () => {
 describe('authors with most likes, blogs', () => {
   const blogs = [
     { _id: '1', title: 'React patterns', author: 'Michael Chan', likes: 7 },
-    { _id: '2', title: 'Go To Statement', author: 'Edsger W. Dijkstra', likes: 5 },
-    { _id: '3', title: 'Canonical string reduction', author: 'Edsger W. Dijkstra', likes: 12 },
-    { _id: '4', title: 'First class tests', author: 'Robert C. Martin', likes: 10 },
-    { _id: '5', title: 'TDD harms architecture', author: 'Robert C. Martin', likes: 0 },
-    { _id: '6', title: 'Type wars', author: 'Robert C. Martin', likes: 2 }
+    {
+      _id: '2',
+      title: 'Go To Statement',
+      author: 'Edsger W. Dijkstra',
+      likes: 5,
+    },
+    {
+      _id: '3',
+      title: 'Canonical string reduction',
+      author: 'Edsger W. Dijkstra',
+      likes: 12,
+    },
+    {
+      _id: '4',
+      title: 'First class tests',
+      author: 'Robert C. Martin',
+      likes: 10,
+    },
+    {
+      _id: '5',
+      title: 'TDD harms architecture',
+      author: 'Robert C. Martin',
+      likes: 0,
+    },
+    { _id: '6', title: 'Type wars', author: 'Robert C. Martin', likes: 2 },
   ]
 
   test('returns the author with the most blogs', () => {
     const result = listHelper.mostBlogs(blogs)
     assert.deepStrictEqual(result, {
       author: 'Robert C. Martin',
-      blogs: 3
+      blogs: 3,
     })
   })
 
@@ -90,7 +194,7 @@ describe('authors with most likes, blogs', () => {
     const result = listHelper.mostLikes(blogs)
     assert.deepStrictEqual(result, {
       author: 'Edsger W. Dijkstra',
-      likes: 17
+      likes: 17,
     })
   })
 })
