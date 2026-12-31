@@ -5,7 +5,7 @@ import BlogsForm from './components/BlogsForm'
 import LoginForm from './components/LoginForm'
 import Toggleable from './components/Toggleable'
 import ErrorBoundary from './components/ErrorBoundary'
-import { Link, Route, Routes } from 'react-router-dom'
+import { Link, Route, Routes, useNavigate } from 'react-router-dom'
 import { useNotificationActions } from './stores/notificationStore'
 import { useBlogActions, useBlogs, useBlogsLoading } from './stores/blogStore'
 import { useUser, useUserActions } from './stores/userStore'
@@ -14,6 +14,8 @@ import User from './components/User'
 import BlogView from './components/BlogView'
 
 const App = () => {
+  const navigate = useNavigate()
+
   const user = useUser()
   const { initializeUser, login, logout } = useUserActions()
   const blogs = useBlogs()
@@ -84,6 +86,7 @@ const App = () => {
   const handleLogin = async (loginObject) => {
     try {
       await login(loginObject)
+      navigate('/')
     } catch {
       notify({ message: 'wrong username or password', type: 'error' })
     }
@@ -96,12 +99,6 @@ const App = () => {
   // show blogs by most likes
   const blogsToShow = [...blogs].sort((a, b) => b.likes - a.likes)
 
-  const loginForm = () => (
-    <Toggleable buttonLabel="login">
-      <LoginForm loginUser={handleLogin} />
-    </Toggleable>
-  )
-
   const blogsForm = () => (
     <Toggleable buttonLabel="create new blog" ref={blogFormRef}>
       <BlogsForm createBlog={addBlog} />
@@ -112,18 +109,7 @@ const App = () => {
 
   const homeView = () => (
     <>
-      {!user && loginForm()}
-      {user && (
-        <div>
-          <p className="logedin">
-            {user.name} logged in{' '}
-            <button className="logout" onClick={handleLogout}>
-              logout
-            </button>
-          </p>
-          {blogsForm()}
-        </div>
-      )}
+      {user && <div>{blogsForm()}</div>}
       <br />
       <div className="blog-list">
         {user &&
@@ -151,20 +137,29 @@ const App = () => {
             users
           </Link>
         </div>
-        {user && (
+        {user ? (
           <div className="nav-user">
             <span>{user.name} logged in</span>
             <button className="logout" onClick={handleLogout}>
               logout
             </button>
           </div>
+        ) : (
+          <Link to="/login" className="nav-link">
+            login
+          </Link>
         )}
       </nav>
+
       <h1>Blogs App</h1>
       <Notification />
       <ErrorBoundary>
         <Routes>
           <Route path="/" element={homeView()} />
+          <Route
+            path="/login"
+            element={<LoginForm loginUser={handleLogin} />}
+          />
           <Route path="/blogs/:id" element={<BlogView />} />
           <Route path="/users" element={<Users />} />
           <Route path="/users/:id" element={<User />} />
