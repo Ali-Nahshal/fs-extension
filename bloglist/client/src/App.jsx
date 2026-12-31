@@ -16,7 +16,7 @@ const App = () => {
 
   const blogs = useBlogs()
   const isLoading = useBlogsLoading()
-  const { initializeBlogs, createBlog, setBlogs } = useBlogActions()
+  const { initializeBlogs, createBlog, likeBlog, deleteBlog } = useBlogActions()
   const { notify } = useNotificationActions()
 
   const blogFormRef = useRef()
@@ -59,33 +59,29 @@ const App = () => {
 
   const updateLikes = async (id, blogObject) => {
     try {
-      const returnedBlog = await blogService.update(id, blogObject)
-      setBlogs(blogs.map((b) => (b.id === id ? returnedBlog : b)))
+      await likeBlog(id, blogObject)
     } catch {
       notify({ message: 'Failed to update the blog', type: 'error' })
     }
   }
 
-  const deleteBlog = (id) => {
+  const handleDelete = async (id) => {
     const blog = blogs.find((b) => b.id === id)
     if (!window.confirm(`Sure to delete the Blog '${blog.title}'?`)) return
 
-    blogService
-      .delete(id)
-      .then(() => {
-        notify({
-          message: `'${blog.title}' deleted successfully.`,
-          type: 'success',
-        })
-        setBlogs(blogs.filter((b) => b.id !== id))
+    try {
+      await deleteBlog(id)
+      notify({
+        message: `'${blog.title}' deleted successfully.`,
+        type: 'success',
       })
-      .catch(() => {
-        notify({
-          message: `'${blog.title}' was already deleted!`,
-          type: 'error',
-        })
-        setBlogs(blogs.filter((b) => b.id !== id))
+    } catch {
+      notify({
+        message: `'${blog.title}' was already deleted!`,
+        type: 'error',
       })
+      initializeBlogs()
+    }
   }
 
   const handleLogin = async (loginObject) => {
@@ -149,7 +145,7 @@ const App = () => {
               key={blog.id}
               blog={blog}
               updateLikes={updateLikes}
-              deleteBlog={deleteBlog}
+              deleteBlog={handleDelete}
               showDelete={user && blog.user?.username === user.username}
             />
           ))}
