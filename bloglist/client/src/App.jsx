@@ -7,6 +7,7 @@ import BlogsForm from './components/BlogsForm'
 import LoginForm from './components/LoginForm'
 import Toggleable from './components/Toggleable'
 import ErrorBoundary from './components/ErrorBoundary'
+import { Route, Routes } from 'react-router-dom'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -137,37 +138,53 @@ const App = () => {
 
   if (isLoading) return <p>Loading data...</p>
 
+  const homeView = () => (
+    <>
+      <Notification success={messages.success} error={messages.error} />
+
+      {!user && loginForm()}
+      {user && (
+        <div>
+          <p className="logedin">
+            {user.name} logged in{' '}
+            <button className="logout" onClick={handleLogout}>
+              logout
+            </button>
+          </p>
+          {blogsForm()}
+        </div>
+      )}
+      <br />
+      <div className="blog-list">
+        {user &&
+          blogsToShow.map((blog) => (
+            <Blog
+              key={blog.id}
+              blog={blog}
+              updateLikes={updateLikes}
+              deleteBlog={deleteBlog}
+              showDelete={user && blog.user?.username === user.username}
+            />
+          ))}
+      </div>
+    </>
+  )
+
   return (
     <div>
       <h1>Blogs App</h1>
       <ErrorBoundary>
-        <Notification success={messages.success} error={messages.error} />
-
-        {!user && loginForm()}
-        {user && (
-          <div>
-            <p className="logedin">
-              {user.name} logged in{' '}
-              <button className="logout" onClick={handleLogout}>
-                logout
-              </button>
-            </p>
-            {blogsForm()}
-          </div>
-        )}
-        <br />
-        <div className="blog-list">
-          {user &&
-            blogsToShow.map((blog) => (
-              <Blog
-                key={blog.id}
-                blog={blog}
-                updateLikes={updateLikes}
-                deleteBlog={deleteBlog}
-                showDelete={user && blog.user?.username === user.username}
-              />
-            ))}
-        </div>
+        <Routes>
+          <Route path="/" element={homeView()} />
+          <Route
+            path="*"
+            element={
+              <div>
+                <h2>404 - Page not found</h2>
+              </div>
+            }
+          />
+        </Routes>
       </ErrorBoundary>
     </div>
   )
