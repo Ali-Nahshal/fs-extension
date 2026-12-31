@@ -1,8 +1,6 @@
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import Blog from './components/Blog'
 import Notification from './components/Notification'
-import blogService from './services/blogs'
-import loginService from './services/login'
 import BlogsForm from './components/BlogsForm'
 import LoginForm from './components/LoginForm'
 import Toggleable from './components/Toggleable'
@@ -10,10 +8,11 @@ import ErrorBoundary from './components/ErrorBoundary'
 import { Route, Routes } from 'react-router-dom'
 import { useNotificationActions } from './stores/notificationStore'
 import { useBlogActions, useBlogs, useBlogsLoading } from './stores/blogStore'
+import { useUser, useUserActions } from './stores/userStore'
 
 const App = () => {
-  const [user, setUser] = useState(null)
-
+  const user = useUser()
+  const { initializeUser, login, logout } = useUserActions()
   const blogs = useBlogs()
   const isLoading = useBlogsLoading()
   const { initializeBlogs, createBlog, likeBlog, deleteBlog } = useBlogActions()
@@ -26,13 +25,8 @@ const App = () => {
   }, [initializeBlogs])
 
   useEffect(() => {
-    const loggedUserJSON = window.localStorage.getItem('loggedBlogAppUser')
-    if (loggedUserJSON) {
-      const user = JSON.parse(loggedUserJSON)
-      setUser(user)
-      blogService.setToken(user.token)
-    }
-  }, [])
+    initializeUser()
+  }, [initializeUser])
 
   const addBlog = async (blogObject) => {
     if (!blogObject.title || !blogObject.author || !blogObject.url) {
@@ -86,22 +80,14 @@ const App = () => {
 
   const handleLogin = async (loginObject) => {
     try {
-      const user = await loginService.login(loginObject)
-
-      window.localStorage.setItem('loggedBlogAppUser', JSON.stringify(user))
-
-      blogService.setToken(user.token)
-
-      setUser(user)
+      await login(loginObject)
     } catch {
       notify({ message: 'wrong username or password', type: 'error' })
     }
   }
 
   const handleLogout = () => {
-    setUser(null)
-    blogService.setToken(null)
-    window.localStorage.removeItem('loggedBlogAppUser')
+    logout()
   }
 
   // show blogs by most likes
