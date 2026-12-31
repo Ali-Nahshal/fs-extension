@@ -1,0 +1,4 @@
+GET http://localhost:3003/api/blogs
+
+###
+GET http://localhost:3003/api/blogs/6963fe9c66ca300147b2d324
